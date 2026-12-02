@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de Determinante</title>
+  <!-- Ícone vazio: evita que o navegador peça um favicon.ico que não existe. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="pagina">
+    <header class="topo">
+      <h1>Calculadora de Determinante</h1>
+      <p class="sub">Matrizes 2×2 e 3×3 · Regra de Sarrus</p>
+    </header>
+
+    <div id="faixa-servidor" class="faixa-erro" role="alert" hidden></div>
+
+    <main class="layout">
+      <div class="coluna">
+        <section class="painel" aria-label="Entrada da matriz">
+          <form id="formulario" novalidate>
+            <fieldset>
+              <legend>Escolha a ordem da matriz</legend>
+              <div class="segmentado">
+                <input type="radio" name="ordem" id="ordem-2" value="2" checked>
+                <label for="ordem-2">1 – Matriz 2 × 2</label>
+                <input type="radio" name="ordem" id="ordem-3" value="3">
+                <label for="ordem-3">2 – Matriz 3 × 3</label>
+              </div>
+            </fieldset>
+
+            <div class="matriz-area">
+              <span class="rotulo-a" aria-hidden="true">A =</span>
+              <!-- A grade é sempre 3×3; na ordem 2 a linha e a coluna 3 ficam ocultas. -->
+              <div class="matriz matriz--2" id="matriz" role="group" aria-label="Matriz 2 por 2">
+                <input id="a11" data-linha="0" data-coluna="0" type="text" inputmode="decimal" autocomplete="off" placeholder="a11" aria-label="Elemento a11" aria-invalid="false">
+                <input id="a12" data-linha="0" data-coluna="1" type="text" inputmode="decimal" autocomplete="off" placeholder="a12" aria-label="Elemento a12" aria-invalid="false">
+                <input id="a13" data-linha="0" data-coluna="2" type="text" inputmode="decimal" autocomplete="off" placeholder="a13" aria-label="Elemento a13" aria-invalid="false" class="oculto">
+                <input id="a21" data-linha="1" data-coluna="0" type="text" inputmode="decimal" autocomplete="off" placeholder="a21" aria-label="Elemento a21" aria-invalid="false">
+                <input id="a22" data-linha="1" data-coluna="1" type="text" inputmode="decimal" autocomplete="off" placeholder="a22" aria-label="Elemento a22" aria-invalid="false">
+                <input id="a23" data-linha="1" data-coluna="2" type="text" inputmode="decimal" autocomplete="off" placeholder="a23" aria-label="Elemento a23" aria-invalid="false" class="oculto">
+                <input id="a31" data-linha="2" data-coluna="0" type="text" inputmode="decimal" autocomplete="off" placeholder="a31" aria-label="Elemento a31" aria-invalid="false" class="oculto">
+                <input id="a32" data-linha="2" data-coluna="1" type="text" inputmode="decimal" autocomplete="off" placeholder="a32" aria-label="Elemento a32" aria-invalid="false" class="oculto">
+                <input id="a33" data-linha="2" data-coluna="2" type="text" inputmode="decimal" autocomplete="off" placeholder="a33" aria-label="Elemento a33" aria-invalid="false" class="oculto">
+              </div>
+            </div>
+
+            <p id="aviso-ordem" class="apoio" role="status" hidden></p>
+            <div id="erros" class="erros" role="alert" hidden></div>
+
+            <div class="acoes">
+              <button type="submit" class="botao botao--primario" id="botao-calcular">Calcular</button>
+              <button type="button" class="botao" id="botao-limpar">Limpar</button>
+            </div>
+            <p class="dica"><kbd>Tab</kbd> ou <kbd>Enter</kbd> avança · setas movem na grade · aceita vírgula (1,5)</p>
+          </form>
+        </section>
+
+        <section class="painel" aria-labelledby="titulo-exemplos">
+          <h2 id="titulo-exemplos">Exemplos da situação-problema</h2>
+          <p class="apoio">Distribuição de recursos computacionais: cada linha é um setor e cada coluna é um recurso (núcleos de CPU, GB de memória, TB de disco). Clique para carregar e calcular.</p>
+          <ul id="lista-exemplos" class="lista"></ul>
+        </section>
+
+        <section class="painel" aria-labelledby="titulo-historico">
+          <div class="historico-topo">
+            <h2 id="titulo-historico">Histórico</h2>
+            <button type="button" class="botao-texto" id="botao-limpar-historico">Limpar histórico</button>
+          </div>
+          <ol id="lista-historico" class="lista"></ol>
+          <p id="historico-vazio" class="apoio" hidden>Os cálculos desta sessão aparecem aqui. Clique em um para carregá-lo de novo.</p>
+        </section>
+      </div>
+
+      <section class="painel resultado" id="resultado" aria-labelledby="titulo-resultado">
+        <h2 id="titulo-resultado">Resultado</h2>
+        <p id="aviso-desatualizado" class="faixa-desatualizado" role="status" hidden>A matriz mudou — calcule de novo.</p>
+
+        <!-- Só este trecho é anunciado pelo leitor de tela a cada cálculo. -->
+        <div aria-live="polite">
+          <p id="resultado-vazio" class="vazio">Preencha a matriz e clique em Calcular.</p>
+          <div id="resultado-resumo" class="resumo" hidden>
+            <div class="matriz-informada">
+              <pre id="matriz-informada" class="barras barras--grande"></pre>
+              <p id="rotulo-ordem" class="rotulo-ordem"></p>
+            </div>
+            <p class="det"><span class="det-rotulo">det(A) =</span> <span id="det-valor" class="det-valor"></span></p>
+            <p id="selo" class="selo"></p>
+            <p id="explicacao" class="explicacao"></p>
+          </div>
+        </div>
+
+        <details id="passos" class="detalhes" hidden>
+          <summary id="passos-titulo">Passo a passo</summary>
+          <div class="passos-corpo">
+            <p id="passos-dica" class="apoio"></p>
+            <div id="diagrama" class="diagrama"></div>
+            <div class="grupos">
+              <div class="grupo grupo--principal">
+                <h3><span class="traco" aria-hidden="true"></span><span id="titulo-principais"></span></h3>
+                <ul id="lista-principais" class="lista"></ul>
+                <p id="soma-principais" class="soma"></p>
+              </div>
+              <div class="grupo grupo--secundaria">
+                <h3><span class="traco" aria-hidden="true"></span><span id="titulo-secundarias"></span></h3>
+                <ul id="lista-secundarias" class="lista"></ul>
+                <p id="soma-secundarias" class="soma"></p>
+              </div>
+            </div>
+            <p id="conta-final" class="conta-final"></p>
+          </div>
+        </details>
+
+        <details id="terminal" class="detalhes" hidden>
+          <summary>Saída equivalente no terminal</summary>
+          <pre id="terminal-saida" class="terminal" tabindex="0"></pre>
+        </details>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

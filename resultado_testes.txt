@@ -1,0 +1,49 @@
+test_determinante_muito_pequeno_nao_aparece_como_zero (test_determinante.TesteEntradasIncomuns.test_determinante_muito_pequeno_nao_aparece_como_zero) ... ok
+test_maior_valor_aceito_nao_quebra_3x3 (test_determinante.TesteEntradasIncomuns.test_maior_valor_aceito_nao_quebra_3x3) ... ok
+test_nan_e_infinito_pedem_de_novo (test_determinante.TesteEntradasIncomuns.test_nan_e_infinito_pedem_de_novo) ... ok
+test_negativos_entre_parenteses_2x2 (test_determinante.TesteEntradasIncomuns.test_negativos_entre_parenteses_2x2) ... ok
+test_negativos_entre_parenteses_3x3 (test_determinante.TesteEntradasIncomuns.test_negativos_entre_parenteses_3x3) ... ok
+test_numero_grande_demais_pede_de_novo (test_determinante.TesteEntradasIncomuns.test_numero_grande_demais_pede_de_novo) ... ok
+test_caso_01_2x2_diferente_de_zero (test_determinante.TesteFuncoesPuras.test_caso_01_2x2_diferente_de_zero) ... ok
+test_caso_02_2x2_igual_a_zero (test_determinante.TesteFuncoesPuras.test_caso_02_2x2_igual_a_zero) ... ok
+test_caso_03_3x3_diferente_de_zero (test_determinante.TesteFuncoesPuras.test_caso_03_3x3_diferente_de_zero) ... ok
+test_caso_04_3x3_igual_a_zero (test_determinante.TesteFuncoesPuras.test_caso_04_3x3_igual_a_zero) ... ok
+test_caso_05_identidade_2x2 (test_determinante.TesteFuncoesPuras.test_caso_05_identidade_2x2) ... ok
+test_caso_06_identidade_3x3 (test_determinante.TesteFuncoesPuras.test_caso_06_identidade_3x3) ... ok
+test_caso_07_2x2_com_negativos (test_determinante.TesteFuncoesPuras.test_caso_07_2x2_com_negativos) ... ok
+test_caso_08_2x2_com_decimal (test_determinante.TesteFuncoesPuras.test_caso_08_2x2_com_decimal) ... ok
+test_caso_09_3x3_linhas_dependentes (test_determinante.TesteFuncoesPuras.test_caso_09_3x3_linhas_dependentes) ... ok
+test_caso_10_3x3_diagonal (test_determinante.TesteFuncoesPuras.test_caso_10_3x3_diagonal) ... ok
+test_dois_calculos_seguidos (test_determinante.TesteMenu.test_dois_calculos_seguidos) ... ok
+test_elemento_invalido_pede_de_novo (test_determinante.TesteMenu.test_elemento_invalido_pede_de_novo) ... ok
+test_opcao_1_matriz_2x2_diferente_de_zero (test_determinante.TesteMenu.test_opcao_1_matriz_2x2_diferente_de_zero) ... ok
+test_opcao_1_matriz_2x2_igual_a_zero (test_determinante.TesteMenu.test_opcao_1_matriz_2x2_igual_a_zero) ... ok
+test_opcao_2_matriz_3x3_exemplo (test_determinante.TesteMenu.test_opcao_2_matriz_3x3_exemplo) ... ok
+test_opcao_2_matriz_3x3_igual_a_zero (test_determinante.TesteMenu.test_opcao_2_matriz_3x3_igual_a_zero) ... ok
+test_opcao_invalida_depois_sai (test_determinante.TesteMenu.test_opcao_invalida_depois_sai) ... ok
+test_resposta_invalida_em_calcular_outra (test_determinante.TesteMenu.test_resposta_invalida_em_calcular_outra) ... ok
+test_2x2_nao_singular (test_servidor_web.TesteApi.test_2x2_nao_singular) ... ok
+test_2x2_singular (test_servidor_web.TesteApi.test_2x2_singular) ... ok
+test_3x3_nao_singular (test_servidor_web.TesteApi.test_3x3_nao_singular) ... ok
+test_3x3_singular (test_servidor_web.TesteApi.test_3x3_singular) ... ok
+test_content_length_invalido (test_servidor_web.TesteApi.test_content_length_invalido) ... ok
+test_corpo_grande_demais (test_servidor_web.TesteApi.test_corpo_grande_demais) ... ok
+test_dois_campos_invalidos (test_servidor_web.TesteApi.test_dois_campos_invalidos) ... ok
+test_requisicoes_malformadas (test_servidor_web.TesteApi.test_requisicoes_malformadas) ... ok
+test_saida_equivalente_no_terminal (test_servidor_web.TesteApi.test_saida_equivalente_no_terminal) ... ok
+test_virgula_decimal (test_servidor_web.TesteApi.test_virgula_decimal) ... ok
+test_2x2_com_negativos_entre_parenteses (test_servidor_web.TestePassos.test_2x2_com_negativos_entre_parenteses) ... ok
+test_posicoes_das_seis_diagonais (test_servidor_web.TestePassos.test_posicoes_das_seis_diagonais) ... ok
+test_texto_3x3_aparece_na_sessao_do_terminal (test_servidor_web.TestePassos.test_texto_3x3_aparece_na_sessao_do_terminal) ... ok
+test_texto_3x3_igual_ao_do_terminal (test_servidor_web.TestePassos.test_texto_3x3_igual_ao_do_terminal) ... ok
+test_arquivos_da_pagina (test_servidor_web.TesteRotas.test_arquivos_da_pagina) ... ok
+test_metodo_errado (test_servidor_web.TesteRotas.test_metodo_errado) ... ok
+test_nao_serve_outros_arquivos (test_servidor_web.TesteRotas.test_nao_serve_outros_arquivos) ... ok
+test_numero_grande_demais (test_servidor_web.TesteValidarElemento.test_numero_grande_demais) ... ok
+test_textos_invalidos (test_servidor_web.TesteValidarElemento.test_textos_invalidos) ... ok
+test_textos_validos (test_servidor_web.TesteValidarElemento.test_textos_validos) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.011s
+
+OK
